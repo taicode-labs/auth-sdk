@@ -135,11 +135,9 @@ export async function parseToken<T extends {} = {}>(token: string): Promise<Pars
 
 /** token 是否过期 */
 export function isExpiredSignPayload(payload: SignPayload): boolean {
-  if (dayJS(payload.expiredTime).isBefore(dayJS())) {
-    return true
-  }
+  if (payload.expiredTime == null) return false
 
-  return false
+  return dayJS(payload.expiredTime).isBefore(dayJS())
 }
 
 export default {

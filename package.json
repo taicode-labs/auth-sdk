@@ -1,6 +1,6 @@
 {
   "name": "@taicode/auth-sdk",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "taicode 鉴权 SDK：token 签发、解析与校验",
   "main": "output/index.js",
   "types": "output/index.d.ts",

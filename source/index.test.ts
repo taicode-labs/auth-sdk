@@ -155,6 +155,14 @@ describe('@helper/token test', () => {
       })
       await expect(verifyToken(expiredToken, secret)).resolves.toBe(false)
     })
+
+    it('无 expiredTime 的长期 token 应当校验通过', async () => {
+      const token = signToken(secret, {
+        createdTime: dayjs().subtract(1, 'hour').toISOString(),
+        data: { userId: 'test', username: 'test' },
+      })
+      await expect(verifyToken(token, secret)).resolves.toBe(true)
+    })
   })
 
   /**
@@ -199,6 +207,14 @@ describe('@helper/token test', () => {
   })
 
   it('isExpiredToken should work', async () => {
+    expect(isExpiredSignPayload({
+      createdTime: dayjs().subtract(1, 'hour').toISOString(),
+      data: {
+        userId: 'test',
+        username: 'test'
+      }
+    })).toBe(false)
+
     for (let index = 0; index < 10; index++) {
 
       const isExpired = Math.random() > 0.5
